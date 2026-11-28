@@ -5,8 +5,14 @@ venv/
 .ipynb_checkpoints/
 data/
 dataset/
-models/
-outputs/
+/models/
+/outputs/
 *.pt
 *.joblib
 .env
+tools/
+logs/
+*.part
+metastore_db/
+derby.log
+spark-warehouse/
