@@ -1,0 +1,15 @@
+{
+  "raw_rows": 877921,
+  "after_dedup": 877921,
+  "in_window": 877921,
+  "rows": 877921,
+  "geo_valid": 870791,
+  "with_region": 864940,
+  "with_weather": 877921,
+  "with_congestion": 748772,
+  "with_label": 875934,
+  "injury_rate": 0.15132,
+  "ksi_rate": 0.01829,
+  "cells": 668,
+  "seconds": 62.3
+}

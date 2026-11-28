@@ -1,0 +1,21 @@
+{
+  "engine": "hadoop",
+  "seconds": 46.7,
+  "cells": 667,
+  "crashes": 752322,
+  "injury_crashes": 115160,
+  "ksi_crashes": 13670,
+  "counters": {
+    "Map input records": 878017,
+    "Map output records": 752322,
+    "Combine input records": 752322,
+    "Combine output records": 50578,
+    "Reduce input records": 50578,
+    "Reduce output records": 667
+  },
+  "spark_seconds": 7.1,
+  "spark_cells": 667,
+  "spark_crashes": 752322,
+  "cells_identical": 667,
+  "max_abs_diff": 0
+}

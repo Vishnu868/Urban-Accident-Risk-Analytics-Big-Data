@@ -1,0 +1,1 @@
+{"class":"org.apache.spark.ml.feature.VectorAssembler","timestamp":1795858323079,"sparkVersion":"4.0.1","uid":"VectorAssembler_01f2244995e7","paramMap":{"inputCols":["num_sc","region_oh","hour_oh","dow_oh","month_oh"],"outputCol":"features"},"defaultParamMap":{"handleInvalid":"error","outputCol":"VectorAssembler_01f2244995e7__output"}}

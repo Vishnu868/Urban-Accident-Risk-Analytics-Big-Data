@@ -1,0 +1,29 @@
+{
+  "rain_rr_adj": 1.1487754553547587,
+  "rain_rr_adj_ci95": [
+    1.1405525720491454,
+    1.157057622038898
+  ],
+  "snow_rr_adj": 1.111989830640747,
+  "snow_rr_adj_ci95": [
+    1.098710610317886,
+    1.1254295460846409
+  ],
+  "crude_rr_vs_dry": {
+    "light_rain": 1.168202006909031,
+    "heavy_rain": 1.1588254647145912,
+    "snow": 1.094670176015792
+  },
+  "study_crashes": 758969,
+  "study_ksi": 13762,
+  "study_deaths": 936,
+  "peak_hour_dow": {
+    "dow": 6,
+    "hour": 15,
+    "crashes": 10145
+  },
+  "ksi_rate_dark_lighted_vs_daylight": 1.7463445645263826,
+  "ksi_rate_35_vs_30": 1.364886303543099,
+  "pedestrian_injury_rate": 0.8805,
+  "pedestrian_ksi_rate": 0.17152
+}

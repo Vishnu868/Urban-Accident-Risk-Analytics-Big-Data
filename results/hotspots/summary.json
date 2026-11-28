@@ -1,0 +1,51 @@
+{
+  "n_cells": 667,
+  "crashes": 752322,
+  "morans_i": {
+    "crashes": {
+      "I": 0.5524113762207359,
+      "p_perm": 0.005,
+      "expected_I": -0.0015015015015015015
+    },
+    "ksi": {
+      "I": 0.5693464835330223,
+      "p_perm": 0.005,
+      "expected_I": -0.0015015015015015015
+    }
+  },
+  "gi_classes": {
+    "not significant": 558,
+    "cold spot 90%": 45,
+    "hot spot 99%": 28,
+    "hot spot 90%": 26,
+    "hot spot 95%": 7,
+    "cold spot 95%": 3
+  },
+  "gi_ksi_classes": {
+    "not significant": 518,
+    "cold spot 90%": 49,
+    "hot spot 99%": 47,
+    "hot spot 95%": 29,
+    "hot spot 90%": 17,
+    "cold spot 95%": 7
+  },
+  "hotspot_trends": {
+    "persistent": 59,
+    "diminishing": 1,
+    "intensifying": 1
+  },
+  "concentration": {
+    "top1pct_cells_share": 0.057238788710153365,
+    "top5pct_cells_share": 0.17243015623629243,
+    "top10pct_cells_share": 0.27817344169119074,
+    "top20pct_cells_share": 0.4554618899885953
+  },
+  "hot_cells_share_of_crashes": 0.2199988834568177,
+  "hot_cells_share_of_ksi": 0.22531089978054133,
+  "hot_cells_area_share": 0.09145427286356822,
+  "kde": {
+    "lattice_deg": 0.002,
+    "bandwidth_m": 400.0,
+    "points": 752322
+  }
+}

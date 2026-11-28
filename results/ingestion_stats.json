@@ -1,0 +1,19 @@
+{
+  "crashes_raw": {
+    "rows": 877921,
+    "columns": 39,
+    "seconds": 29.6
+  },
+  "weather_hourly_raw": {
+    "rows": 70128,
+    "seconds": 2.0
+  },
+  "congestion_hourly_raw": {
+    "rows": 1715122,
+    "regions": 29,
+    "seconds": 7.2
+  },
+  "raw_csv_MB": 589.1,
+  "bronze_parquet_MB": 155.2,
+  "total_seconds": 47.1
+}
