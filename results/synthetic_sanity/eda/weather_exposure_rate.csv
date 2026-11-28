@@ -1,0 +1,5 @@
+state,hours,crashes,crashes_per_hour,injury_crashes_per_hour,injury_share,ksi_crashes
+light_rain,3437,6310,1.836,0.3899,0.2124,103
+snow,1365,2493,1.826,0.3707,0.203,41
+heavy_rain,1246,2213,1.776,0.3395,0.1911,33
+dry,55313,63605,1.15,0.2356,0.2049,1025

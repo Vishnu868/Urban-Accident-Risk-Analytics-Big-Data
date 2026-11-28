@@ -17,10 +17,12 @@ import pandas as pd
 from pyspark.sql import Window
 from pyspark.sql import functions as F
 from scipy import stats
+from scipy.ndimage import gaussian_filter
 
 from config import RESULTS, cell_center, spark_session
 
 YEARS = list(range(2019, 2026))
+KDE_LAT, KDE_LNG, KDE_STEP = (41.64, 42.03), (-87.95, -87.52), 0.002
 
 
 def queen_neighbours(rows, cols):
@@ -100,8 +102,10 @@ def main():
               .withColumn("rk", F.row_number().over(Window.partitionBy("cell_id").orderBy(F.desc("count"))))
               .where("rk = 1").select("cell_id", F.col("street_name").alias("top_street")))
     cells = agg.join(street, "cell_id", "left").toPandas()
-    # KDE sample (coordinates only)
-    pts = c.select("lat", "lng").sample(fraction=min(1.0, 200000 / max(1, c.count())), seed=7).toPandas()
+    # fine 2-D histogram of ALL crash locations for the binned kernel density estimate
+    fine = (c.select(F.floor((F.col("lat") - KDE_LAT[0]) / KDE_STEP).alias("i"),
+                     F.floor((F.col("lng") - KDE_LNG[0]) / KDE_STEP).alias("j"))
+            .groupBy("i", "j").count().toPandas())
     spark.stop()
 
     cells = cells.sort_values(["cell_row", "cell_col"]).reset_index(drop=True)
@@ -147,12 +151,21 @@ def main():
     top[["cell_id", "lat", "lng", "top_street", "crashes", "injury_crashes", "ksi_crashes", "fatalities", "gi_z",
          "gi_class", "hotspot_trend"]].head(25).to_csv(os.path.join(out, "top25_cells.csv"), index=False)
 
-    # Gaussian KDE surface (Scott bandwidth) on a regular lat/lng grid
-    kde = stats.gaussian_kde(np.vstack([pts.lng.to_numpy(), pts.lat.to_numpy()]), bw_method=0.04)
-    gx, gy = np.meshgrid(np.linspace(-87.94, -87.52, 220), np.linspace(41.64, 42.03, 220))
-    dens = kde(np.vstack([gx.ravel(), gy.ravel()])).reshape(gx.shape)
+    # binned Gaussian KDE: histogram on a 0.002 deg (~200 m) lattice smoothed with a Gaussian kernel of
+    # bandwidth h = 400 m (identical to a point KDE evaluated on the lattice, up to binning error)
+    ni = int(round((KDE_LAT[1] - KDE_LAT[0]) / KDE_STEP)) + 1
+    nj = int(round((KDE_LNG[1] - KDE_LNG[0]) / KDE_STEP)) + 1
+    hist = np.zeros((ni, nj))
+    ok = (fine.i >= 0) & (fine.i < ni) & (fine.j >= 0) & (fine.j < nj)
+    hist[fine.i[ok].astype(int), fine.j[ok].astype(int)] = fine["count"][ok]
+    h_m = 400.0
+    sig_i, sig_j = h_m / (KDE_STEP * 111_000), h_m / (KDE_STEP * 111_000 * np.cos(np.radians(41.85)))
+    dens = gaussian_filter(hist, sigma=(sig_i, sig_j), mode="constant")
+    dens /= dens.sum() * (KDE_STEP * 111.0) * (KDE_STEP * 111.0 * np.cos(np.radians(41.85)))   # per km^2
+    gy, gx = np.meshgrid(KDE_LAT[0] + (np.arange(ni) + 0.5) * KDE_STEP,
+                         KDE_LNG[0] + (np.arange(nj) + 0.5) * KDE_STEP, indexing="ij")
     np.savez_compressed(os.path.join(out, "kde.npz"), gx=gx, gy=gy, density=dens)
-    summary["kde_bandwidth_factor"] = 0.04
+    summary["kde"] = {"lattice_deg": KDE_STEP, "bandwidth_m": h_m, "points": int(hist.sum())}
     with open(os.path.join(out, "summary.json"), "w") as f:
         json.dump(summary, f, indent=2)
     print(json.dumps(summary, indent=2))

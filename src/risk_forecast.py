@@ -129,20 +129,21 @@ def region_hour(spark, out_dir):
     feats = BASE_H + WEATHER_H + CONGESTION_H
     for c in feats:
         df = df.withColumn(c, F.coalesce(F.col(c).cast("double"), F.lit(0.0)))
-    df = df.select("hour_ts", "day", "y", "label", "split", *feats)
+    df = df.withColumn("t", F.col("hour_ts").cast("long"))       # epoch key (unique across DST changes)
+    df = df.select("t", "hour_ts", "day", "y", "label", "split", *feats)
     train = df.where("split = 'train'").cache()
     val, test = df.where("split = 'val'").cache(), df.where("split = 'test'").cache()
     rows = {s: d.count() for s, d in (("train", train), ("val", val), ("test", test))}
     print("region_hour rows", rows)
     report = {"task": "region_hour", "rows": rows, "results": {}}
-    keys = ["region_id", "hour_ts"]
-    tt = test.select(*keys, "y", "hist_rate_how", "y_prev7d", "hour", "dow").toPandas()
+    keys = ["region_id", "t"]
+    tt = test.select(*keys, "hour_ts", "y", "hist_rate_how", "y_prev7d", "hour", "dow").toPandas()
 
     def evaluate(name, mu, extra=None):
         r = {"test": count_metrics(tt["y"], mu)}
         # ranking: each hour flag the top-3 of 29 regions; share of crashes captured
         g = tt.assign(score=mu + 1e-9 * tt["hist_rate_how"])
-        r["test_top3_regions_capture"] = hotspot_hit_rate(g, "score", k_fracs=(3 / 29,), unit="hour_ts")
+        r["test_top3_regions_capture"] = hotspot_hit_rate(g, "score", k_fracs=(3 / 29,), unit="t")
         r.update(extra or {})
         report["results"][name] = r
         print(f"{name:32s} dev.expl {r['test']['deviance_explained']:.4f}  MAE {r['test']['mae']:.4f}  "

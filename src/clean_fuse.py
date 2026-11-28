@@ -79,7 +79,9 @@ def clean_crashes(spark, regions, stats):
     stats["in_window"] = df.count()
 
     def num(c, t="double"):
-        return F.col(c).cast(t)
+        # try_cast: malformed strings become NULL instead of failing the job (ANSI mode)
+        v = F.col(c).try_cast("double")
+        return F.when(v.isNotNull(), v.cast("long").cast("int")) if t == "int" else v
 
     out = df.select(
         F.col("crash_record_id").alias("crash_id"), "crash_ts",
@@ -91,7 +93,7 @@ def clean_crashes(spark, regions, stats):
         F.when(num("posted_speed_limit", "int").between(5, 70), num("posted_speed_limit", "int")).alias("speed_limit"),
         num("lane_cnt", "int").alias("lane_cnt"), num("num_units", "int").alias("num_units"),
         *[F.coalesce(F.upper(F.trim(F.col(c))), F.lit("UNKNOWN")).alias(c) for c in CATEGORICAL],
-        *[(F.upper(F.col(c)) == "Y").cast("int").alias(c.replace("_i", "")) for c in FLAGS],
+        *[F.coalesce((F.upper(F.col(c)) == "Y").cast("int"), F.lit(0)).alias(c.replace("_i", "")) for c in FLAGS],
         F.col("crash_date_est_i").isNotNull().cast("int").alias("date_estimated"),
         F.col("street_name"), F.col("beat_of_occurrence").alias("beat"),
         F.col("most_severe_injury"), F.col("crash_type"), F.col("damage"),

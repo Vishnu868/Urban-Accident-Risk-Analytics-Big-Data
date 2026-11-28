@@ -47,6 +47,7 @@ def spark_session(app, cores=None, memory=None, hive=True, extra=None):
          .config("spark.sql.session.timeZone", "America/Chicago")
          .config("spark.sql.warehouse.dir", WAREHOUSE)
          .config("spark.ui.enabled", "false")
+         .config("spark.ui.showConsoleProgress", "false")
          .config("spark.driver.extraJavaOptions", f"-Dderby.system.home={DATA}")
          .config("javax.jdo.option.ConnectionURL", f"jdbc:derby:;databaseName={METASTORE};create=true"))
     for k, v in (extra or {}).items():

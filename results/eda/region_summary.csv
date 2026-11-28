@@ -1,0 +1,30 @@
+region_id,region,crashes,injury_rate,mean_bus_speed_mph
+18,South West Side,52855,0.1324,24.85
+10,Humboldt-Garfield Prk E/W,45341,0.2034,23.55
+5,Dunning-Portage-Belmont Cragn,41428,0.1379,24.48
+11,West Town-Near West,38675,0.1543,21.97
+8,Lincoln Park-Lake View,36375,0.1342,20.87
+23,Auburn Gresham-Chatham,33821,0.183,24.32
+3,North Park-Albany-Linconl Sq,32033,0.1252,22.86
+7,Hermosa-Logan Square,31591,0.15,22.61
+6,Irving Park-Avondale-North Ctr,31273,0.1283,22.83
+14,Lawndale N/S,30245,0.1554,25.13
+19,New City-Englewood-W Englewood,30233,0.1815,26.21
+26,Washington Hts-Roseland-Pullman,28335,0.1687,28.85
+13,Chicago Loop,27923,0.1372,17.61
+24,South Shore-S Chicago-Avlon,25794,0.1894,26.37
+20,Fuller-Grand Blvd-Washington Park,25310,0.2025,26.51
+15,Bridgeport-McKinley-Lower West,25234,0.1464,26.02
+2,Far North West,23861,0.1277,28.4
+21,Hyde Park-Kenwood-Woodlawn,22379,0.1605,25.14
+12,Near North,21771,0.1362,20.03
+9,Austin,20303,0.1704,25.55
+4,Edge Water-Uptown,18763,0.128,21.13
+16,Near South-Douglas,17503,0.145,27.32
+1,Rogers Park - West Ridge,16179,0.1191,23.62
+22,Ashburn,15264,0.1553,29.81
+29,Downtown Lakefront,14734,0.1348,22.17
+25,Beverly-Mt Greenwood-Morgan Park,12748,0.1341,30.34
+27,South Deering-East Side,10137,0.1696,29.96
+17,Midway-Garfield Rdg-Clearing,9173,0.128,30.11
+28,Riverdale-Hegewisch,7755,0.1937,34.76

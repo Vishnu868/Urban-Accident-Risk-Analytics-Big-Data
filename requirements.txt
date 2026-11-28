@@ -1,0 +1,15 @@
+# Python 3.10-3.13, Java 17 or 21 (for Spark / Hadoop / Kafka)
+pyspark==4.0.1          # Spark SQL, MLlib, Structured Streaming (local mode), Hive support
+kafka-python-ng>=2.2    # Kafka producer for the stream replay
+pandas>=2.2
+numpy>=1.26
+scipy>=1.11
+scikit-learn>=1.4       # metrics only (models are Spark MLlib)
+pyarrow>=15
+requests>=2.31
+matplotlib>=3.8
+folium>=0.17            # hotspot map
+plotly>=5.20            # analytics dashboard
+reportlab>=4.0          # PDF guide
+pypdf>=4.0
+pytest>=8.0

@@ -1,0 +1,5 @@
+region_id,region,crashes,injury_rate,mean_bus_speed_mph
+4,Synthetic 4,22134,0.2022,23.93
+2,Synthetic 2,21883,0.2014,23.88
+1,Synthetic 1,17655,0.2074,23.92
+3,Synthetic 3,12949,0.213,23.92
