@@ -167,7 +167,7 @@ def severity_models():
     m = json.load(open(R("severity_injury/metrics.json")))
     z = np.load(R("severity_injury/test_predictions.npz"))
     keys = [k[:-3] for k in z.files if k.endswith("__y")]
-    fig, ax = plt.subplots(1, 3, figsize=(14, 4))
+    fig, ax = plt.subplots(1, 3, figsize=(16, 4.3), gridspec_kw={"width_ratios": [1, 1, 1.1], "wspace": 0.55})
     for i, k in enumerate(keys):
         y, p = z[k + "__y"], z[k + "__p"]
         fpr, tpr, _ = roc_curve(y, p)
@@ -195,7 +195,7 @@ def risk_models():
         return
     cd = json.load(open(R("risk_cell_day/metrics.json")))
     rh = json.load(open(R("risk_region_hour/metrics.json")))
-    fig, ax = plt.subplots(1, 3, figsize=(14, 3.9))
+    fig, ax = plt.subplots(1, 3, figsize=(16.5, 4.3), gridspec_kw={"width_ratios": [1.1, 1, 1.1], "wspace": 0.6})
     names = list(cd["results"])
     w = 0.26
     for j, k in enumerate(["top1pct", "top5pct", "top10pct"]):
@@ -206,7 +206,7 @@ def risk_models():
                      ha="right", fontsize=8)
     ax[0].set_ylabel("share of 2025 crashes captured (%)")
     ax[0].set_title("B · cell-day hotspot forecast: hit rate")
-    ax[0].legend(fontsize=7.5)
+    ax[0].legend(fontsize=7.5, loc="upper center", bbox_to_anchor=(0.5, -0.22), ncol=3)
     th = pd.read_csv(R("risk_region_hour/test_by_hour.csv"))
     for i, (c, lab) in enumerate([("observed", "observed"), ("gbt", "GBT"), ("glm", "Poisson GLM"),
                                   ("seasonal", "seasonal baseline")]):
