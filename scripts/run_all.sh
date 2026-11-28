@@ -36,8 +36,10 @@ run streaming/run_demo.py --source kafka --speedup 3600
 bash scripts/kafka.sh stop
 # ---- evaluation, dashboards, figures, docs
 run src/benchmark.py
+run scripts/report_numbers.py
 run src/dashboard.py
 run scripts/make_figures.py
 run src/export_hive_ddl.py
 run scripts/make_guide_figures.py
+run docs/report_fill.py                      # REPORT.md from docs/report_head.md + report_tail.md
 run docs/build_guide_pdf.py

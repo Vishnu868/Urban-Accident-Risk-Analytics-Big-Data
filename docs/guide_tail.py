@@ -49,11 +49,11 @@ H1("Code Walkthrough")
 SIMPLE("Where to find each piece and how to run it, in the order the data flows.")
 CODE("""scripts/download_data.py     real data -> data/raw (resumable, verified)
 scripts/setup_tools.sh       Hadoop 3.5 + Kafka 4.2 into tools/
-src/config.py                paths, study period, 1 km grid, Spark session factory (local[4] + Hive)
+src/config.py                paths, study period, 1 km grid, Spark session (local + Hive)
 src/ingest.py                raw CSV -> bronze Parquet + Hive tables
-src/clean_fuse.py            cleaning, grid/region keys, weather + congestion fusion -> crashes_clean
+src/clean_fuse.py            cleaning, grid/region keys, weather + congestion fusion
 src/build_panels.py          region_hour_panel, cell_day_panel (lags via window functions)
-src/mapreduce/               hotspot_mapper.py, hotspot_reducer.py, run_mapreduce.py (Hadoop streaming)
+src/mapreduce/               mapper, reducer, runner (Hadoop streaming)
 hive/queries.sql + src/eda.py  16 HiveQL analytics -> results/eda/*.csv
 src/hotspots.py              Moran's I, Gi*, BH-FDR, Mann-Kendall, KDE -> results/hotspots/
 src/metrics.py               ROC/PR, F1 threshold, bootstrap CI, Poisson deviance, hit rate & PAI
@@ -65,10 +65,11 @@ streaming/run_demo.py        orchestrates replay + scoring + evaluation -> resul
 src/benchmark.py             cores / data-volume scaling
 src/dashboard.py             Folium map + Plotly dashboard
 scripts/make_figures.py, scripts/make_guide_figures.py, docs/build_guide_pdf.py
-tests/test_pipeline.py       pytest (metrics, Gi*, Moran, MapReduce, HiveQL parsing, Spark end-to-end)""")
+tests/test_pipeline.py       pytest (metrics, Gi*, Moran, MapReduce, HiveQL, Spark end-to-end)""")
 H2("Key snippets")
 P("<b>Point-in-box region join</b> (broadcast, non-equi):")
-CODE("""r = F.broadcast(regions.select(F.col("region_id").cast("int").alias("r_id"), "west", "east", "south", "north"))
+CODE("""r = F.broadcast(regions.select(F.col("region_id").cast("int").alias("r_id"),
+                                   "west", "east", "south", "north"))
 cond = (out.lng >= r.west) & (out.lng < r.east) & (out.lat >= r.south) & (out.lat < r.north)
 j = out.join(r, cond, "left")""")
 P("<b>Leak-free lag features</b> (window over epoch seconds, ending before the current hour):")
@@ -80,7 +81,8 @@ CODE("""prev = cong.select("region_id", (F.col("hour_ts") + F.expr("INTERVAL 1 H
 P("<b>MLlib pipeline</b> (Model A, tree version):")
 CODE("""Pipeline(stages=[Imputer(...median...), StringIndexer(..., handleInvalid="keep") x k,
                  VectorAssembler(inputCols=num + idx, outputCol="features"),
-                 GBTClassifier(labelCol="label", weightCol="w", maxIter=120, maxDepth=6, stepSize=0.1)])""")
+                 GBTClassifier(labelCol="label", weightCol="w", maxIter=120,
+                               maxDepth=6, stepSize=0.1)])""")
 P("<b>Streaming windows</b>:")
 CODE("""ev.withWatermark("event_ts", "30 minutes").groupBy(F.window("event_ts", "1 hour"), "region_id")
   .agg(F.sum("is_crash").alias("crashes"), F.avg("speed").alias("live_speed"))

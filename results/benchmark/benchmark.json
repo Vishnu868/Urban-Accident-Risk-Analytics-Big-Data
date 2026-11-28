@@ -144,7 +144,19 @@
         10.69
       ],
       "throughput_rows_per_s": 10541.74668958103
+    },
+    {
+      "work": "ml",
+      "cores": 4,
+      "scale": 400000.0,
+      "rows": 400000,
+      "seconds": 22.8208167552948,
+      "seconds_all": [
+        22.82,
+        24.94
+      ],
+      "throughput_rows_per_s": 17527.856443051867
     }
   ],
-  "timestamp": "2026-11-28 14:57"
+  "timestamp": "2026-11-28 14:58"
 }

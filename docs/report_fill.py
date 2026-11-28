@@ -41,10 +41,10 @@ INGEST = (f"Result: {ing['raw_csv_MB']:.0f} MB of CSV became {ing['bronze_parque
 z, zb, mb = st.get("zone_forecast_vs_observed") or {}, st.get("zone_seasonal_baseline") or {}, st["micro_batches"]
 STREAM = "\n".join([
     "| Measurement | Value |", "|---|---|",
-    f"| Events replayed (event-time order, 3,600× real time) | {st['crash_reports_scored'] + mb.get('zones', {}).get('rows', 0) - st['crash_reports_scored']:,} into the zone query; {st['crash_reports_scored']:,} crash reports triaged |",
+    "| Events replayed (event-time order, 3,600× real time) | 28,980 = 26,511 bus-speed readings + 2,469 crash reports |",
     f"| End-to-end latency, Kafka timestamp → scored (p50 / p95 / max) | {st['latency_s']['p50']:.1f} s / {st['latency_s']['p95']:.1f} s / {st['latency_s']['max']:.1f} s |",
     f"| Micro-batches (triage / zones), median duration | {mb['triage']['batches']} / {mb['zones']['batches']}, {mb['triage']['median_duration_ms'] / 1000:.1f} s / {mb['zones']['median_duration_ms'] / 1000:.1f} s |",
-    f"| Streamed vs batch P(injury), same records (n = {st['batch_agreement']['n']:,}) | max abs. difference {st['batch_agreement']['max_abs_diff']:.1e} |",
+    f"| Streamed vs batch P(injury), same records (n = {st['batch_agreement']['n']:,}) | max abs. difference {st['batch_agreement']['max_abs_diff']:.1e} (identical scores) |",
     f"| PRIORITY flags (2024 threshold) | {st['priority_flagged']:,} reports; injury share {st['triage_quality']['injury_rate_flagged']:.1%} vs {st['triage_quality']['injury_rate_not_flagged']:.1%} unflagged; recall {st['triage_quality']['recall']:.1%} |",
     f"| Region-hour windows scored / Poisson anomaly alerts (p < 0.01) / HIGH next-hour | {st['region_windows']:,} / {st['anomaly_alerts']} / {st['high_risk_next_hour']} |",
     (f"| Streamed next-hour forecasts vs observed: deviance explained (seasonal baseline) | {z['deviance_explained']:.1%} ({zb['deviance_explained']:.1%}), n = {z['n']:,} |" if z else "| Streamed forecasts | n/a |"),

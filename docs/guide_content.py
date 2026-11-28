@@ -405,7 +405,7 @@ if SEV:
         auc = f3(t["roc_auc"]) + (f" ({ci[0]:.3f}–{ci[1]:.3f})" if ci else "")
         rows.append([k.replace("__", " · ").replace("_", " "), auc, f3(t["pr_auc"]), f3(t["f1"]), f3(t["recall"]),
                      f3(t["precision"]), f3(t["balanced_accuracy"])])
-    TABLE(rows, [4.6, 3.3, 1.6, 1.4, 1.5, 1.8, 2.4])
+    TABLE(rows, [4.2, 3.3, 1.8, 1.4, 1.5, 2.0, 2.4])
     P(f"Test year 2025: {SEV['rows']['test']:,} crashes, injury base rate {pc(SEV['positive_rate']['test'])} "
       f"(training {pc(SEV['positive_rate']['train'])}). PR-AUC of a random ranking equals the base rate. "
       "Thresholds were fixed on 2024.")
@@ -425,7 +425,7 @@ if CD:
         h = r["test_hotspot"]
         rows.append([k.replace("_", " "), f3(r["test"]["roc_auc"]), f3(r["test"]["pr_auc"])] +
                     [f"{pc(h[q]['hit_rate'])} ({h[q]['pai']:.2f})" for q in ("top1pct", "top5pct", "top10pct")])
-    TABLE(rows, [4.0, 1.8, 1.8, 3.0, 3.0, 3.0])
+    TABLE(rows, [3.8, 2.0, 1.8, 3.0, 3.0, 3.0])
     P(f"{CD['n_cells']} cells × 365 days of 2025; a cell has ≥ 1 crash on "
       f"{pc(CD['results']['gbt']['test']['positive_rate'])} of cell-days.")
 H2("9.3 Model C — crashes per region in the next hour")

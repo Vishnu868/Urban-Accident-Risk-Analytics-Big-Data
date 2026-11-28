@@ -54,7 +54,7 @@ S = {
                           spaceAfter=8),
     "cell": ParagraphStyle("cell", fontName="DV", fontSize=8.4, leading=11.2, textColor=INK),
     "cellb": ParagraphStyle("cellb", fontName="DV-B", fontSize=8.4, leading=11.2, textColor=INK),
-    "code": ParagraphStyle("code", fontName="DVM", fontSize=7.8, leading=10.3, textColor=INK),
+    "code": ParagraphStyle("code", fontName="DVM", fontSize=6.9, leading=9.2, textColor=INK),
     "toc1": ParagraphStyle("toc1", fontName="DV", fontSize=10.5, leading=17, leftIndent=6),
 }
 story = []
