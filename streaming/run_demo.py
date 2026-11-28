@@ -70,7 +70,7 @@ def main():
 
     spark = spark_session("UARA-stream-eval")
     tri = spark.read.parquet(os.path.join(out, "triage")).toPandas()
-    zones = spark.read.parquet(os.path.join(out, "zones")).toPandas()
+    zones = pd.read_parquet(os.path.join(out, "zones"))
     # batch-layer scores of the same crash records, for an exactness check
     from pyspark.ml import PipelineModel
     from pyspark.ml.functions import vector_to_array

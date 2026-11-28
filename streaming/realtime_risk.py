@@ -104,7 +104,17 @@ class ZoneScorer:
             return
         nxt = rows[["region_id", "hour_ts", "live_speed"]].copy()
         nxt["hour_ts"] = nxt["hour_ts"] + pd.Timedelta(hours=1)
-        live = self.spark.createDataFrame(nxt.dropna(subset=["live_speed"]))
+        nxt = nxt.dropna(subset=["live_speed"])
+        nxt_map = {}
+        if len(nxt):
+            nxt_map = self._forecast(nxt)
+        self.forecast.update(nxt_map)
+        self._emit(rows, nxt_map, batch_id)
+
+    def _forecast(self, nxt):
+        live = self.spark.createDataFrame(
+            [(int(r.region_id), r.hour_ts.to_pydatetime(), float(r.live_speed)) for r in nxt.itertuples()],
+            "region_id INT, hour_ts TIMESTAMP, live_speed DOUBLE")
         feats = (self.panel.join(F.broadcast(live), ["region_id", "hour_ts"], "inner")
                  .withColumn("speed_prev_h", F.col("live_speed"))
                  .withColumn("speed_ratio", F.col("live_speed") / F.col("speed_typical"))
@@ -112,8 +122,9 @@ class ZoneScorer:
         for c in self.features:
             feats = feats.withColumn(c, F.coalesce(F.col(c).cast("double"), F.lit(0.0)))
         pred = self.model.transform(feats).select("region_id", "hour_ts", "prediction").toPandas()
-        nxt_map = {(int(r.region_id), r.hour_ts): max(float(r.prediction), 1e-4) for r in pred.itertuples()}
-        self.forecast.update(nxt_map)
+        return {(int(r.region_id), r.hour_ts): max(float(r.prediction), 1e-4) for r in pred.itertuples()}
+
+    def _emit(self, rows, nxt_map, batch_id):
         out = []
         for r in rows.itertuples():
             lam = self.forecast.get((int(r.region_id), r.hour_ts))
@@ -128,8 +139,10 @@ class ZoneScorer:
                         "anomaly": bool(p_anom is not None and p_anom < 0.01),
                         "expected_next_hour": lam_next, "risk_level_next_hour": level,
                         "scored_at": time.time()})
-        sdf = self.spark.createDataFrame(pd.DataFrame(out))
-        sdf.write.mode("append").parquet(self.out)
+        os.makedirs(self.out, exist_ok=True)     # Arrow writer: no schema inference on all-NULL columns
+        pd.DataFrame(out).astype({"expected_crashes": "float64", "anomaly_p": "float64",
+                                  "expected_next_hour": "float64", "live_speed": "float64"}).to_parquet(
+            os.path.join(self.out, f"batch_{batch_id:06d}.parquet"), index=False)
         alerts = [o for o in out if o["anomaly"] or o["risk_level_next_hour"] == "HIGH"]
         print(f"[zones] batch {batch_id}: {len(out)} region-windows, {len(alerts)} alerts", flush=True)
 
