@@ -175,7 +175,10 @@ WE = CSV("eda/weather_exposure_rate.csv")
 SYN_HOT = J("synthetic_sanity/hotspots/summary.json")
 EXTRA = J("report_numbers.json")      # derived numbers computed by scripts/report_numbers.py
 
-exec(open(os.path.join(os.path.dirname(__file__), "guide_content.py"), encoding="utf-8").read())
+for _part in ("guide_content.py", "guide_discussion.py", "guide_tail.py"):
+    _p = os.path.join(os.path.dirname(__file__), _part)
+    if os.path.exists(_p):
+        exec(open(_p, encoding="utf-8").read())
 
 
 # ------------------------------------------------------------------ document template with TOC + page numbers

@@ -387,3 +387,143 @@ TECH(["Target: crashes in region r during hour t (mean ≈ 0.42). Baselines: sea
       "deviance explained measures what each fused source adds — the core claim of a multi-source system."])
 NOTE("Never evaluate on a random split here: neighbouring hours and days are strongly correlated, so a random split "
      "leaks information and inflates scores. All three tasks train on 2019–2023, select on 2024 and report 2025.")
+
+# ================================================================== 9. Results of the models
+H1("Results: How Good Are the Risk Models?")
+SIMPLE("All scores below are for 2025 — a whole year the models never saw while being built. Think of it as the "
+       "final exam taken after studying 2019–2023 and doing a mock exam on 2024.")
+H2("9.1 Model A — injury severity of a reported crash")
+if SEV:
+    rows = [["Model · features", "ROC-AUC (95% CI)", "PR-AUC", "F1", "Recall", "Precision", "Bal. acc."]]
+    order = ["prior_baseline"] + [f"{m}__{fs}" for fs in ("context", "full")
+                                  for m in ("logistic_regression", "random_forest", "gbt")]
+    for k in order:
+        if k not in SEV["results"]:
+            continue
+        r = SEV["results"][k]
+        t, ci = r["test"], r.get("test_roc_auc_ci95")
+        auc = f3(t["roc_auc"]) + (f" ({ci[0]:.3f}–{ci[1]:.3f})" if ci else "")
+        rows.append([k.replace("__", " · ").replace("_", " "), auc, f3(t["pr_auc"]), f3(t["f1"]), f3(t["recall"]),
+                     f3(t["precision"]), f3(t["balanced_accuracy"])])
+    TABLE(rows, [4.6, 3.3, 1.6, 1.4, 1.5, 1.8, 2.4])
+    P(f"Test year 2025: {SEV['rows']['test']:,} crashes, injury base rate {pc(SEV['positive_rate']['test'])} "
+      f"(training {pc(SEV['positive_rate']['train'])}). PR-AUC of a random ranking equals the base rate. "
+      "Thresholds were fixed on 2024.")
+FIGURE("severity_models.png", "Model A on 2025: ROC and precision-recall curves (solid = full features, dashed = "
+       "context only) and GBT feature importance.", 16.4)
+if KSI:
+    rows = [["KSI model (full features)", "ROC-AUC", "PR-AUC", "Recall @ 2024 threshold"]]
+    for k, r in KSI["results"].items():
+        rows.append([k.replace("__", " · ").replace("_", " "), f3(r["test"]["roc_auc"]), f3(r["test"]["pr_auc"]),
+                     f3(r["test"]["recall"])])
+    TABLE(rows, [7, 3, 3, 3.6])
+    P(f"KSI (killed or seriously injured) is rarer: {pc(KSI['positive_rate']['test'], 2)} of 2025 crashes.")
+H2("9.2 Model B — which 1 km cells will have a crash tomorrow")
+if CD:
+    rows = [["Model", "ROC-AUC", "PR-AUC", "hit@1% (PAI)", "hit@5% (PAI)", "hit@10% (PAI)"]]
+    for k, r in CD["results"].items():
+        h = r["test_hotspot"]
+        rows.append([k.replace("_", " "), f3(r["test"]["roc_auc"]), f3(r["test"]["pr_auc"])] +
+                    [f"{pc(h[q]['hit_rate'])} ({h[q]['pai']:.2f})" for q in ("top1pct", "top5pct", "top10pct")])
+    TABLE(rows, [4.0, 1.8, 1.8, 3.0, 3.0, 3.0])
+    P(f"{CD['n_cells']} cells × 365 days of 2025; a cell has ≥ 1 crash on "
+      f"{pc(CD['results']['gbt']['test']['positive_rate'])} of cell-days.")
+H2("9.3 Model C — crashes per region in the next hour")
+if RH:
+    rows = [["Model", "Deviance explained", "MAE", "RMSE", "AUC (any crash)", "Top-3 regions capture"]]
+    for k, r in RH["results"].items():
+        t = r["test"]
+        cap = list(r["test_top3_regions_capture"].values())[0]["hit_rate"]
+        rows.append([k.replace("_", " "), pc(t["deviance_explained"]), f3(t["mae"]), f3(t["rmse"]),
+                     f3(t.get("auc_any_crash")), pc(cap)])
+    TABLE(rows, [5.2, 2.6, 1.6, 1.6, 2.4, 3.2], bold_rows=())
+FIGURE("risk_models.png", "Models B and C on 2025: hit rate of the flagged top-k% cells, the hourly profile of "
+       "observed vs forecast crashes, and the deviance explained by every model, baseline and fusion ablation.", 16.4)
+if RH and "gbt" in RH["results"]:
+    g = RH["results"]["gbt"]["test"]["deviance_explained"]
+    abl = {k: RH["results"][k]["test"]["deviance_explained"] for k in
+           ("gbt_no_weather", "gbt_no_congestion", "gbt_no_weather_no_congestion") if k in RH["results"]}
+    SIMPLE("The 'ablation' rows answer the key question of a multi-source system: does adding weather and traffic "
+           "speed actually help? We remove one source at a time and see how much worse the forecast gets.")
+    TECH([f"GBT with all sources explains {pc(g, 2)} of the Poisson deviance in 2025. Without weather: "
+          f"{pc(abl.get('gbt_no_weather'), 2)}; without congestion: {pc(abl.get('gbt_no_congestion'), 2)}; "
+          f"without both: {pc(abl.get('gbt_no_weather_no_congestion'), 2)}.",
+          "Deviance explained is measured against the 2025 mean, so a model must beat a forecaster that already "
+          "knows next year's average — a deliberately strict reference."])
+
+# ================================================================== 10. Streaming
+H1("The Real-Time Layer: Kafka + Structured Streaming")
+SIMPLE(["To show the system working 'live', we replay one real week of 2025 (2 – 8 June) as if it were happening "
+        "now: every 10-minute bus-speed reading and every police crash report is sent to Kafka in time order, "
+        "sped up so that one hour of real time passes in one second.",
+        "Spark listens to Kafka and does two jobs at once: it gives every new crash report an injury-risk score "
+        "(so the most serious crashes could be dispatched first), and every hour it forecasts each district's "
+        "crashes for the next hour and raises an alarm if the current hour is far worse than forecast."])
+TECH(["<b>Producer</b> (<font face='DVM'>streaming/producer.py</font>): reads the held-out events, removes outcome "
+      "fields (injuries) from crash reports, sorts by event time and sends JSON to topics "
+      "<font face='DVM'>crash_reports</font> / <font face='DVM'>traffic_speed</font> at a configurable speed-up.",
+      "<b>Triage query</b>: Kafka source → JSON parse → stream-static joins (region boxes, hourly weather, "
+      "previous-hour speed, typical speed) → the saved MLlib <font face='DVM'>PipelineModel</font> (GBT, full "
+      "features) → P(injury) and a PRIORITY flag at the 2024 threshold → Parquet sink with checkpoint.",
+      "<b>Zone query</b>: union of both streams → 1-hour event-time windows per region, watermark 30 min, update "
+      "mode → <font face='DVM'>foreachBatch</font>: live mean bus speed, crash count, next-hour expectation μ from "
+      "the region-hour GBT (live speed as its congestion input), and a Poisson tail test "
+      "p = P(N ≥ k | μ) of the observed count k against the forecast made an hour earlier; p &lt; 0.01 → anomaly.",
+      "Correctness check: the streamed P(injury) of each report is compared with the batch-layer score of the same "
+      "record (they must agree), and the streamed next-hour forecasts are scored against what actually happened."])
+EQ("p_anomaly = P(N ≥ k | μ) = 1 − Σ_{j=0}^{k−1} e^(−μ) μ^j / j!")
+if ST:
+    lat = ST.get("latency_s", {})
+    ba = ST.get("batch_agreement", {})
+    tq = ST.get("triage_quality", {})
+    zf, zb = ST.get("zone_forecast_vs_observed") or {}, ST.get("zone_seasonal_baseline") or {}
+    TABLE([["Speed-layer measurement (replay of 2025-06-02 … 06-08)", "Value"],
+           ["Source / speed-up", f"{ST['source']} / {ST['speedup']:.0f}× real time"],
+           ["Crash reports scored / flagged PRIORITY", f"{ST['crash_reports_scored']:,} / {ST['priority_flagged']:,}"],
+           ["End-to-end latency (Kafka timestamp → scored) p50 / p95",
+            f"{lat.get('p50', float('nan')):.1f} s / {lat.get('p95', float('nan')):.1f} s"],
+           ["Stream vs batch P(injury): max |difference|", f"{ba.get('max_abs_diff', float('nan')):.2e} (n = {ba.get('n', 0):,})"],
+           ["Injury share among PRIORITY / non-priority reports",
+            f"{pc(tq.get('injury_rate_flagged'))} / {pc(tq.get('injury_rate_not_flagged'))}"],
+           ["Region-hour windows / anomaly alerts / HIGH next-hour", f"{ST['region_windows']:,} / {ST['anomaly_alerts']} / "
+            f"{ST['high_risk_next_hour']}"],
+           ["Streamed forecasts: deviance explained (seasonal baseline)",
+            f"{pc(zf.get('deviance_explained'))} ({pc(zb.get('deviance_explained'))})"]], [10.5, 6.1])
+    mb = ST.get("micro_batches", {})
+    if mb:
+        TABLE([["Query", "Micro-batches", "Rows", "Median batch time", "Peak rows/s"]] +
+              [[q, v["batches"], f"{v['rows']:,}", f"{v['median_duration_ms'] / 1000:.2f} s",
+                f"{v['max_processed_rows_per_s']:,.0f}"] for q, v in mb.items()], [3, 3, 3, 3.6, 4])
+NOTE("Latency here is measured on one laptop-class machine with a 5-second trigger, so most of it is the trigger "
+     "interval itself. The point is the architecture (event-time windows, watermark, exactly-once sinks, the same "
+     "model in batch and stream), not a production SLA.")
+
+# ================================================================== 11. Scalability & dashboards
+H1("Scalability, Performance and Dashboards")
+SIMPLE("Does the system get faster with more processor cores, and does it slow down gracefully when there is more "
+       "data? We time the same jobs with 1, 2 and 4 cores and with 0.25× … 4× the data.")
+if BM:
+    b = pd.DataFrame(BM["runs"])
+    rows = [["Workload", "Cores", "Data scale", "Rows", "Time (s)", "Rows / s"]]
+    for r in b.itertuples():
+        rows.append(["ETL (clean+join+aggregate+write)" if r.work == "etl" else "RF training (50 trees)", r.cores,
+                     f"{r.scale:g}" + ("×" if r.work == "etl" else " rows"), f"{r.rows:,}", f"{r.seconds:.1f}",
+                     f"{r.throughput_rows_per_s:,.0f}"])
+    TABLE(rows, [5.4, 1.3, 2.4, 2.6, 2.0, 2.9])
+FIGURE("scaling_streaming.png", "Strong scaling with cores, weak scaling with data volume, and streaming "
+       "micro-batch durations.", 16.4)
+TECH(["Strong scaling (fixed data, more cores) is bounded by Amdahl's law: S(k) = 1 / ((1 − f) + f/k) for a "
+      "parallel fraction f. JVM start-up, Parquet footer reads and the single-threaded driver are the serial part.",
+      f"MapReduce vs Spark on the same per-cell counting task: Hadoop streaming {MR.get('seconds', float('nan')):.0f} s "
+      f"vs Spark {MR.get('spark_seconds', float('nan')):.0f} s, with identical results in "
+      f"{MR.get('cells_identical', 0)}/{MR.get('cells', 0)} cells. The combiner cut shuffled records from "
+      f"{MR.get('counters', {}).get('Map output records', 0):,} to "
+      f"{MR.get('counters', {}).get('Combine output records', 0):,}."])
+H2("Dashboards")
+BUL(["<font face='DVM'>results/dashboard/hotspot_map.html</font> — Leaflet map (Folium): Gi* hot/cold cells with "
+     "tooltips (z-score, crashes, KSI, main street, trend), KSI hot spots, heat map, 2025 forecast risk per cell, "
+     "the 29 congestion regions with 2025 observed vs forecast crashes, and the top-25 cells. Layers can be "
+     "switched on and off.",
+     "<font face='DVM'>results/dashboard/risk_dashboard.html</font> — single self-contained Plotly page: KPI "
+     "tiles, yearly trend, hour × weekday heat map, exposure-adjusted weather rates, congestion deciles, model "
+     "comparisons per task, the region-hour forecast vs observed and the streaming anomaly timeline."])
