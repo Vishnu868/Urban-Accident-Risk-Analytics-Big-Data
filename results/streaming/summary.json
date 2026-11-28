@@ -1,0 +1,644 @@
+{
+  "source": "kafka",
+  "replay_window": "2025-06-02 .. 2025-06-08 (test year)",
+  "speedup": 3600.0,
+  "producer_seconds": 177.5,
+  "crash_reports_scored": 2469,
+  "priority_flagged": 453,
+  "region_windows": 1688,
+  "anomaly_alerts": 0,
+  "high_risk_next_hour": 0,
+  "latency_s": {
+    "p50": 2.529,
+    "p95": 4.762,
+    "max": 5.016
+  },
+  "batch_agreement": {
+    "n": 2448,
+    "max_abs_diff": 0.16248714946227505,
+    "mean_abs_diff": 0.00017577693167934155
+  },
+  "triage_quality": {
+    "injury_rate_flagged": 0.48344370860927155,
+    "injury_rate_not_flagged": 0.08972431077694236,
+    "recall": 0.550251256281407
+  },
+  "zone_forecast_vs_observed": null,
+  "zone_seasonal_baseline": null,
+  "micro_batches": {
+    "triage": {
+      "batches": 37,
+      "rows": 2462,
+      "median_duration_ms": 2905.5,
+      "max_processed_rows_per_s": 57.50675414897722
+    },
+    "zones": {
+      "batches": 38,
+      "rows": 28822,
+      "median_duration_ms": 2857.0,
+      "max_processed_rows_per_s": 458.736745043799
+    }
+  },
+  "progress": [
+    {
+      "query": "triage",
+      "batchId": 0,
+      "numInputRows": 0,
+      "inputRowsPerSecond": 0.0,
+      "processedRowsPerSecond": 0.0,
+      "durationMs": 5901
+    },
+    {
+      "query": "zones",
+      "batchId": 0,
+      "numInputRows": 0,
+      "inputRowsPerSecond": 0.0,
+      "processedRowsPerSecond": 0.0,
+      "durationMs": 4525
+    },
+    {
+      "query": "triage",
+      "batchId": 1,
+      "numInputRows": 0,
+      "inputRowsPerSecond": 0.0,
+      "processedRowsPerSecond": 0.0,
+      "durationMs": 10
+    },
+    {
+      "query": "zones",
+      "batchId": 1,
+      "numInputRows": 0,
+      "inputRowsPerSecond": 0.0,
+      "processedRowsPerSecond": 0.0,
+      "durationMs": 19
+    },
+    {
+      "query": "triage",
+      "batchId": 2,
+      "numInputRows": 15,
+      "inputRowsPerSecond": 3.0,
+      "processedRowsPerSecond": 4.919645785503444,
+      "durationMs": 3049
+    },
+    {
+      "query": "zones",
+      "batchId": 2,
+      "numInputRows": 617,
+      "inputRowsPerSecond": 123.4,
+      "processedRowsPerSecond": 195.3768207726409,
+      "durationMs": 3158
+    },
+    {
+      "query": "triage",
+      "batchId": 3,
+      "numInputRows": 82,
+      "inputRowsPerSecond": 16.4,
+      "processedRowsPerSecond": 24.153166421207658,
+      "durationMs": 3395
+    },
+    {
+      "query": "zones",
+      "batchId": 3,
+      "numInputRows": 894,
+      "inputRowsPerSecond": 178.8,
+      "processedRowsPerSecond": 261.40350877192986,
+      "durationMs": 3420
+    },
+    {
+      "query": "triage",
+      "batchId": 4,
+      "numInputRows": 104,
+      "inputRowsPerSecond": 20.795840831833633,
+      "processedRowsPerSecond": 33.64606923325784,
+      "durationMs": 3091
+    },
+    {
+      "query": "zones",
+      "batchId": 4,
+      "numInputRows": 945,
+      "inputRowsPerSecond": 189.0,
+      "processedRowsPerSecond": 300.95541401273886,
+      "durationMs": 3139
+    },
+    {
+      "query": "zones",
+      "batchId": 5,
+      "numInputRows": 824,
+      "inputRowsPerSecond": 164.8,
+      "processedRowsPerSecond": 291.991495393338,
+      "durationMs": 2822
+    },
+    {
+      "query": "triage",
+      "batchId": 5,
+      "numInputRows": 100,
+      "inputRowsPerSecond": 20.004000800160032,
+      "processedRowsPerSecond": 35.701535166012135,
+      "durationMs": 2801
+    },
+    {
+      "query": "triage",
+      "batchId": 6,
+      "numInputRows": 37,
+      "inputRowsPerSecond": 7.4,
+      "processedRowsPerSecond": 12.658227848101266,
+      "durationMs": 2923
+    },
+    {
+      "query": "zones",
+      "batchId": 6,
+      "numInputRows": 770,
+      "inputRowsPerSecond": 153.96920615876823,
+      "processedRowsPerSecond": 269.0426275331936,
+      "durationMs": 2862
+    },
+    {
+      "query": "triage",
+      "batchId": 7,
+      "numInputRows": 19,
+      "inputRowsPerSecond": 3.799240151969606,
+      "processedRowsPerSecond": 6.884057971014493,
+      "durationMs": 2760
+    },
+    {
+      "query": "zones",
+      "batchId": 7,
+      "numInputRows": 643,
+      "inputRowsPerSecond": 128.6,
+      "processedRowsPerSecond": 192.45734809937144,
+      "durationMs": 3341
+    },
+    {
+      "query": "triage",
+      "batchId": 8,
+      "numInputRows": 96,
+      "inputRowsPerSecond": 19.203840768153633,
+      "processedRowsPerSecond": 30.188679245283016,
+      "durationMs": 3180
+    },
+    {
+      "query": "triage",
+      "batchId": 9,
+      "numInputRows": 141,
+      "inputRowsPerSecond": 28.2,
+      "processedRowsPerSecond": 48.387096774193544,
+      "durationMs": 2914
+    },
+    {
+      "query": "zones",
+      "batchId": 8,
+      "numInputRows": 932,
+      "inputRowsPerSecond": 186.43728745749152,
+      "processedRowsPerSecond": 326.7882187938289,
+      "durationMs": 2852
+    },
+    {
+      "query": "zones",
+      "batchId": 9,
+      "numInputRows": 979,
+      "inputRowsPerSecond": 195.79999999999998,
+      "processedRowsPerSecond": 332.99319727891157,
+      "durationMs": 2940
+    },
+    {
+      "query": "triage",
+      "batchId": 10,
+      "numInputRows": 66,
+      "inputRowsPerSecond": 13.2,
+      "processedRowsPerSecond": 21.456436931079324,
+      "durationMs": 3076
+    },
+    {
+      "query": "zones",
+      "batchId": 10,
+      "numInputRows": 931,
+      "inputRowsPerSecond": 186.2,
+      "processedRowsPerSecond": 296.5912711054476,
+      "durationMs": 3139
+    },
+    {
+      "query": "zones",
+      "batchId": 11,
+      "numInputRows": 705,
+      "inputRowsPerSecond": 140.9718056388722,
+      "processedRowsPerSecond": 228.15533980582526,
+      "durationMs": 3090
+    },
+    {
+      "query": "triage",
+      "batchId": 11,
+      "numInputRows": 26,
+      "inputRowsPerSecond": 5.2,
+      "processedRowsPerSecond": 8.416963418582066,
+      "durationMs": 3089
+    },
+    {
+      "query": "triage",
+      "batchId": 12,
+      "numInputRows": 37,
+      "inputRowsPerSecond": 7.4,
+      "processedRowsPerSecond": 11.168125565952309,
+      "durationMs": 3313
+    },
+    {
+      "query": "zones",
+      "batchId": 12,
+      "numInputRows": 790,
+      "inputRowsPerSecond": 158.03160632126426,
+      "processedRowsPerSecond": 279.9433026222537,
+      "durationMs": 2822
+    },
+    {
+      "query": "triage",
+      "batchId": 13,
+      "numInputRows": 115,
+      "inputRowsPerSecond": 22.995400919816035,
+      "processedRowsPerSecond": 44.12893323100538,
+      "durationMs": 2606
+    },
+    {
+      "query": "triage",
+      "batchId": 14,
+      "numInputRows": 149,
+      "inputRowsPerSecond": 29.80596119223845,
+      "processedRowsPerSecond": 57.50675414897722,
+      "durationMs": 2591
+    },
+    {
+      "query": "zones",
+      "batchId": 13,
+      "numInputRows": 983,
+      "inputRowsPerSecond": 196.5606878624275,
+      "processedRowsPerSecond": 307.1875,
+      "durationMs": 3200
+    },
+    {
+      "query": "zones",
+      "batchId": 14,
+      "numInputRows": 1018,
+      "inputRowsPerSecond": 203.60000000000002,
+      "processedRowsPerSecond": 376.06206132249724,
+      "durationMs": 2707
+    },
+    {
+      "query": "triage",
+      "batchId": 15,
+      "numInputRows": 56,
+      "inputRowsPerSecond": 11.197760447910417,
+      "processedRowsPerSecond": 16.568047337278106,
+      "durationMs": 3380
+    },
+    {
+      "query": "triage",
+      "batchId": 16,
+      "numInputRows": 11,
+      "inputRowsPerSecond": 2.200440088017604,
+      "processedRowsPerSecond": 4.375497215592682,
+      "durationMs": 2514
+    },
+    {
+      "query": "zones",
+      "batchId": 15,
+      "numInputRows": 916,
+      "inputRowsPerSecond": 183.2366473294659,
+      "processedRowsPerSecond": 268.306971294669,
+      "durationMs": 3414
+    },
+    {
+      "query": "zones",
+      "batchId": 16,
+      "numInputRows": 632,
+      "inputRowsPerSecond": 126.4,
+      "processedRowsPerSecond": 290.97605893186,
+      "durationMs": 2172
+    },
+    {
+      "query": "triage",
+      "batchId": 17,
+      "numInputRows": 57,
+      "inputRowsPerSecond": 11.4,
+      "processedRowsPerSecond": 18.506493506493506,
+      "durationMs": 3079
+    },
+    {
+      "query": "triage",
+      "batchId": 18,
+      "numInputRows": 80,
+      "inputRowsPerSecond": 16.0,
+      "processedRowsPerSecond": 32.467532467532465,
+      "durationMs": 2464
+    },
+    {
+      "query": "zones",
+      "batchId": 17,
+      "numInputRows": 904,
+      "inputRowsPerSecond": 180.8,
+      "processedRowsPerSecond": 289.1874600127959,
+      "durationMs": 3126
+    },
+    {
+      "query": "zones",
+      "batchId": 18,
+      "numInputRows": 948,
+      "inputRowsPerSecond": 189.6,
+      "processedRowsPerSecond": 358.1412920287118,
+      "durationMs": 2647
+    },
+    {
+      "query": "triage",
+      "batchId": 19,
+      "numInputRows": 143,
+      "inputRowsPerSecond": 28.6,
+      "processedRowsPerSecond": 45.877446262431825,
+      "durationMs": 3116
+    },
+    {
+      "query": "triage",
+      "batchId": 20,
+      "numInputRows": 54,
+      "inputRowsPerSecond": 10.8,
+      "processedRowsPerSecond": 15.557476231633535,
+      "durationMs": 3471
+    },
+    {
+      "query": "zones",
+      "batchId": 19,
+      "numInputRows": 1012,
+      "inputRowsPerSecond": 202.4,
+      "processedRowsPerSecond": 317.6396735718769,
+      "durationMs": 3186
+    },
+    {
+      "query": "zones",
+      "batchId": 20,
+      "numInputRows": 906,
+      "inputRowsPerSecond": 181.20000000000002,
+      "processedRowsPerSecond": 256.65722379603403,
+      "durationMs": 3530
+    },
+    {
+      "query": "zones",
+      "batchId": 21,
+      "numInputRows": 602,
+      "inputRowsPerSecond": 120.4,
+      "processedRowsPerSecond": 207.65781303897896,
+      "durationMs": 2899
+    },
+    {
+      "query": "triage",
+      "batchId": 21,
+      "numInputRows": 11,
+      "inputRowsPerSecond": 2.2,
+      "processedRowsPerSecond": 3.95825836631882,
+      "durationMs": 2779
+    },
+    {
+      "query": "triage",
+      "batchId": 22,
+      "numInputRows": 60,
+      "inputRowsPerSecond": 12.0,
+      "processedRowsPerSecond": 20.491803278688526,
+      "durationMs": 2928
+    },
+    {
+      "query": "triage",
+      "batchId": 23,
+      "numInputRows": 127,
+      "inputRowsPerSecond": 25.4,
+      "processedRowsPerSecond": 54.04255319148936,
+      "durationMs": 2350
+    },
+    {
+      "query": "zones",
+      "batchId": 22,
+      "numInputRows": 926,
+      "inputRowsPerSecond": 185.2,
+      "processedRowsPerSecond": 330.12477718360066,
+      "durationMs": 2805
+    },
+    {
+      "query": "zones",
+      "batchId": 23,
+      "numInputRows": 995,
+      "inputRowsPerSecond": 199.0,
+      "processedRowsPerSecond": 458.736745043799,
+      "durationMs": 2169
+    },
+    {
+      "query": "triage",
+      "batchId": 24,
+      "numInputRows": 142,
+      "inputRowsPerSecond": 28.4,
+      "processedRowsPerSecond": 54.239877769289535,
+      "durationMs": 2618
+    },
+    {
+      "query": "triage",
+      "batchId": 25,
+      "numInputRows": 63,
+      "inputRowsPerSecond": 12.6,
+      "processedRowsPerSecond": 23.454951600893523,
+      "durationMs": 2685
+    },
+    {
+      "query": "zones",
+      "batchId": 24,
+      "numInputRows": 1011,
+      "inputRowsPerSecond": 202.15956808638273,
+      "processedRowsPerSecond": 358.6378148279532,
+      "durationMs": 2819
+    },
+    {
+      "query": "zones",
+      "batchId": 25,
+      "numInputRows": 901,
+      "inputRowsPerSecond": 180.2,
+      "processedRowsPerSecond": 334.1988130563798,
+      "durationMs": 2696
+    },
+    {
+      "query": "zones",
+      "batchId": 26,
+      "numInputRows": 620,
+      "inputRowsPerSecond": 124.0,
+      "processedRowsPerSecond": 212.18343600273784,
+      "durationMs": 2922
+    },
+    {
+      "query": "triage",
+      "batchId": 26,
+      "numInputRows": 43,
+      "inputRowsPerSecond": 8.598280343931213,
+      "processedRowsPerSecond": 14.276228419654714,
+      "durationMs": 3011
+    },
+    {
+      "query": "triage",
+      "batchId": 27,
+      "numInputRows": 45,
+      "inputRowsPerSecond": 9.001800360072014,
+      "processedRowsPerSecond": 15.822784810126583,
+      "durationMs": 2844
+    },
+    {
+      "query": "triage",
+      "batchId": 28,
+      "numInputRows": 91,
+      "inputRowsPerSecond": 18.2,
+      "processedRowsPerSecond": 34.54821564160972,
+      "durationMs": 2634
+    },
+    {
+      "query": "zones",
+      "batchId": 27,
+      "numInputRows": 905,
+      "inputRowsPerSecond": 181.0,
+      "processedRowsPerSecond": 364.77226924627166,
+      "durationMs": 2481
+    },
+    {
+      "query": "zones",
+      "batchId": 28,
+      "numInputRows": 961,
+      "inputRowsPerSecond": 192.2384476895379,
+      "processedRowsPerSecond": 443.6749769159742,
+      "durationMs": 2166
+    },
+    {
+      "query": "triage",
+      "batchId": 29,
+      "numInputRows": 81,
+      "inputRowsPerSecond": 16.2,
+      "processedRowsPerSecond": 27.959958577839146,
+      "durationMs": 2897
+    },
+    {
+      "query": "triage",
+      "batchId": 30,
+      "numInputRows": 96,
+      "inputRowsPerSecond": 19.19616076784643,
+      "processedRowsPerSecond": 35.33308796466691,
+      "durationMs": 2717
+    },
+    {
+      "query": "zones",
+      "batchId": 29,
+      "numInputRows": 949,
+      "inputRowsPerSecond": 189.79999999999998,
+      "processedRowsPerSecond": 323.6698499317872,
+      "durationMs": 2932
+    },
+    {
+      "query": "zones",
+      "batchId": 30,
+      "numInputRows": 877,
+      "inputRowsPerSecond": 175.39999999999998,
+      "processedRowsPerSecond": 323.61623616236164,
+      "durationMs": 2710
+    },
+    {
+      "query": "zones",
+      "batchId": 31,
+      "numInputRows": 599,
+      "inputRowsPerSecond": 119.8,
+      "processedRowsPerSecond": 222.5938312894835,
+      "durationMs": 2691
+    },
+    {
+      "query": "triage",
+      "batchId": 31,
+      "numInputRows": 39,
+      "inputRowsPerSecond": 7.801560312062413,
+      "processedRowsPerSecond": 14.57943925233645,
+      "durationMs": 2675
+    },
+    {
+      "query": "triage",
+      "batchId": 32,
+      "numInputRows": 49,
+      "inputRowsPerSecond": 9.8,
+      "processedRowsPerSecond": 15.580286168521463,
+      "durationMs": 3145
+    },
+    {
+      "query": "triage",
+      "batchId": 33,
+      "numInputRows": 123,
+      "inputRowsPerSecond": 24.6,
+      "processedRowsPerSecond": 44.46854663774403,
+      "durationMs": 2766
+    },
+    {
+      "query": "zones",
+      "batchId": 32,
+      "numInputRows": 875,
+      "inputRowsPerSecond": 175.0,
+      "processedRowsPerSecond": 310.3937566512948,
+      "durationMs": 2818
+    },
+    {
+      "query": "zones",
+      "batchId": 33,
+      "numInputRows": 987,
+      "inputRowsPerSecond": 197.4,
+      "processedRowsPerSecond": 431.00436681222703,
+      "durationMs": 2290
+    },
+    {
+      "query": "zones",
+      "batchId": 34,
+      "numInputRows": 951,
+      "inputRowsPerSecond": 190.2,
+      "processedRowsPerSecond": 320.9584880188998,
+      "durationMs": 2962
+    },
+    {
+      "query": "triage",
+      "batchId": 34,
+      "numInputRows": 91,
+      "inputRowsPerSecond": 18.2,
+      "processedRowsPerSecond": 30.795262267343485,
+      "durationMs": 2955
+    },
+    {
+      "query": "triage",
+      "batchId": 35,
+      "numInputRows": 13,
+      "inputRowsPerSecond": 2.6,
+      "processedRowsPerSecond": 5.398671096345515,
+      "durationMs": 2408
+    },
+    {
+      "query": "zones",
+      "batchId": 35,
+      "numInputRows": 314,
+      "inputRowsPerSecond": 62.800000000000004,
+      "processedRowsPerSecond": 121.00192678227359,
+      "durationMs": 2595
+    },
+    {
+      "query": "zones",
+      "batchId": 36,
+      "numInputRows": 0,
+      "inputRowsPerSecond": 0.0,
+      "processedRowsPerSecond": 0.0,
+      "durationMs": 1693
+    },
+    {
+      "query": "triage",
+      "batchId": 36,
+      "numInputRows": 0,
+      "inputRowsPerSecond": 0.0,
+      "processedRowsPerSecond": 0.0,
+      "durationMs": 5
+    },
+    {
+      "query": "zones",
+      "batchId": 37,
+      "numInputRows": 0,
+      "inputRowsPerSecond": 0.0,
+      "processedRowsPerSecond": 0.0,
+      "durationMs": 7
+    }
+  ]
+}

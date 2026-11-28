@@ -26,6 +26,11 @@ CRASH_FIELDS = ["crash_id", "lat", "lng", "speed_limit", "weather_condition", "l
                 "intersection_related", "work_zone"]
 
 
+def to_json(rec):
+    """numpy scalars -> native Python (json would otherwise stringify them and Spark's from_json reads NULL)."""
+    return json.dumps(rec, default=lambda o: o.item() if hasattr(o, "item") else str(o))
+
+
 def load_events(start, end, crash_year=None):
     # read the silver Parquet directly: the embedded (Derby) Hive metastore admits one JVM at a time and the
     # streaming consumer already holds it
@@ -68,7 +73,7 @@ def main():
     if args.sink == "kafka":
         from kafka import KafkaProducer
         prod = KafkaProducer(bootstrap_servers=args.bootstrap, linger_ms=20,
-                             value_serializer=lambda v: json.dumps(v, default=str).encode())
+                             value_serializer=lambda v: to_json(v).encode())
         for rec, te in zip(events.to_dict("records"), t_ev):
             if args.speedup > 0:
                 lag = (te - t0_ev).total_seconds() / args.speedup - (time.time() - t0_wall)
@@ -91,7 +96,7 @@ def main():
                 recs = [{k: v for k, v in r.items() if pd.notna(v) and k != "topic"} for r in gt.to_dict("records")]
                 tmp = os.path.join(args.out, topic, f".batch_{b:06d}.json")
                 with open(tmp, "w") as f:
-                    f.write("\n".join(json.dumps(r, default=str) for r in recs))
+                    f.write("\n".join(to_json(r) for r in recs))
                 os.replace(tmp, os.path.join(args.out, topic, f"batch_{b:06d}.json"))   # atomic for Spark
     print(f"done in {time.time() - t0_wall:.1f}s", flush=True)
 

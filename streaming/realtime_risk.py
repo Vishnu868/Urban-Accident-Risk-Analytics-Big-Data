@@ -81,6 +81,7 @@ def enrich_crashes(spark, crashes):
                 "snowfall", "snow_depth", "wind_kmh", "is_day", "speed_prev_h", "speed_ratio", "lat", "lng",
                 "intersection_related", "work_zone", "hit_and_run", "num_units"]:
         c = c.withColumn(col, F.col(col).cast("double"))
+    c = c.withColumn("num_units", F.least(F.col("num_units"), F.lit(6.0)))     # same cap as severity_model.load
     for col in ["weather_condition", "lighting_condition", "roadway_surface_cond", "traffic_control_device",
                 "trafficway_type", "alignment", "road_defect", "first_crash_type", "prim_contributory_cause"]:
         c = c.withColumn(col, F.coalesce(F.upper(F.col(col)), F.lit("UNKNOWN")))
