@@ -1,0 +1,434 @@
+{
+  "task": "region_hour",
+  "rows": {
+    "train": 1270896,
+    "val": 254736,
+    "test": 254040
+  },
+  "results": {
+    "baseline_seasonal_how": {
+      "test": {
+        "n": 254040,
+        "mean_y": 0.4217249252086286,
+        "mean_pred": 0.4168503772065843,
+        "mae": 0.48327663374682567,
+        "rmse": 0.6812595650746984,
+        "poisson_deviance": 0.8720869616419538,
+        "deviance_explained": 0.19757280410067912,
+        "auc_any_crash": 0.7381228696531796
+      },
+      "test_top3_regions_capture": {
+        "top10pct": {
+          "hit_rate": 0.1868390348625566,
+          "pai": 1.8061106703380472
+        }
+      }
+    },
+    "baseline_last_week_rate": {
+      "test": {
+        "n": 254040,
+        "mean_y": 0.4217249252086286,
+        "mean_pred": 0.42191195049898406,
+        "mae": 0.5481226241086893,
+        "rmse": 0.7277199633219869,
+        "poisson_deviance": 1.0137592105571145,
+        "deviance_explained": 0.06721692167846671,
+        "auc_any_crash": 0.631239439939965
+      },
+      "test_top3_regions_capture": {
+        "top10pct": {
+          "hit_rate": 0.1813319643440519,
+          "pai": 1.7528756553258351
+        }
+      }
+    },
+    "poisson_glm": {
+      "test": {
+        "n": 254040,
+        "mean_y": 0.4217249252086286,
+        "mean_pred": 0.4231380602574814,
+        "mae": 0.48179746928209705,
+        "rmse": 0.6773835046943976,
+        "poisson_deviance": 0.8642584129847152,
+        "deviance_explained": 0.20477603109900733,
+        "auc_any_crash": 0.7414748251027331
+      },
+      "test_top3_regions_capture": {
+        "top10pct": {
+          "hit_rate": 0.1868390348625566,
+          "pai": 1.8061106703380472
+        }
+      },
+      "fit_seconds": 177.3,
+      "features": [
+        "region_id",
+        "hour",
+        "dow",
+        "month",
+        "is_weekend",
+        "holiday",
+        "y_lag1h",
+        "y_prev24h",
+        "y_prev7d",
+        "hist_rate_how",
+        "hist_rate_region",
+        "log_hist",
+        "temp_c",
+        "rh",
+        "precipitation",
+        "precip_3h",
+        "snowfall",
+        "snow_3h",
+        "snow_depth",
+        "cloud_cover",
+        "wind_kmh",
+        "gust_kmh",
+        "is_day",
+        "fog",
+        "speed_prev_h",
+        "speed_typical",
+        "speed_ratio",
+        "speed_missing",
+        "buses_prev_h"
+      ]
+    },
+    "random_forest": {
+      "test": {
+        "n": 254040,
+        "mean_y": 0.4217249252086286,
+        "mean_pred": 0.4255294551210209,
+        "mae": 0.4827653040001368,
+        "rmse": 0.6777609293559286,
+        "poisson_deviance": 0.8639921823253665,
+        "deviance_explained": 0.20502099602892832,
+        "auc_any_crash": 0.7415083671560319
+      },
+      "test_top3_regions_capture": {
+        "top10pct": {
+          "hit_rate": 0.18810846128716105,
+          "pai": 1.818381792442557
+        }
+      },
+      "fit_seconds": 129.1,
+      "features": [
+        "region_id",
+        "hour",
+        "dow",
+        "month",
+        "is_weekend",
+        "holiday",
+        "y_lag1h",
+        "y_prev24h",
+        "y_prev7d",
+        "hist_rate_how",
+        "hist_rate_region",
+        "log_hist",
+        "temp_c",
+        "rh",
+        "precipitation",
+        "precip_3h",
+        "snowfall",
+        "snow_3h",
+        "snow_depth",
+        "cloud_cover",
+        "wind_kmh",
+        "gust_kmh",
+        "is_day",
+        "fog",
+        "speed_prev_h",
+        "speed_typical",
+        "speed_ratio",
+        "speed_missing",
+        "buses_prev_h"
+      ],
+      "feature_importance": {
+        "log_hist": 0.41251868464534647,
+        "hist_rate_how": 0.2871103031902267,
+        "buses_prev_h": 0.09713662747860026,
+        "y_prev7d": 0.03679636610531996,
+        "speed_typical": 0.035601235147378875,
+        "y_prev24h": 0.0249243313318821,
+        "hour": 0.022151426776028414,
+        "speed_prev_h": 0.016976798290759088,
+        "hist_rate_region": 0.014835957350010809,
+        "y_lag1h": 0.008928532660980768,
+        "temp_c": 0.006930156555789318,
+        "speed_ratio": 0.005249899904795377,
+        "precip_3h": 0.003937286104177637,
+        "precipitation": 0.0034996741988864094,
+        "month": 0.003173840714353896,
+        "region_id": 0.0030556220855819174,
+        "rh": 0.002690104957194278,
+        "holiday": 0.002394737481480634,
+        "gust_kmh": 0.0021467179021985943,
+        "cloud_cover": 0.0020818669654743193,
+        "wind_kmh": 0.0019566897093645295,
+        "is_day": 0.0018160891809688843,
+        "dow": 0.0011149722703306469,
+        "is_weekend": 0.0009251805106636393,
+        "snow_depth": 0.0006924879498387809,
+        "snowfall": 0.0006351120418428203,
+        "snow_3h": 0.00045208227837877313,
+        "speed_missing": 0.0002672162121462199,
+        "fog": 0.0
+      }
+    },
+    "gbt": {
+      "test": {
+        "n": 254040,
+        "mean_y": 0.4217249252086286,
+        "mean_pred": 0.4356470628494219,
+        "mae": 0.4832160638483959,
+        "rmse": 0.6766902850332063,
+        "poisson_deviance": 0.8628745123445606,
+        "deviance_explained": 0.20604938978790655,
+        "auc_any_crash": 0.7426490080038152
+      },
+      "test_top3_regions_capture": {
+        "top10pct": {
+          "hit_rate": 0.18657768236337333,
+          "pai": 1.8035842628459422
+        }
+      },
+      "fit_seconds": 166.0,
+      "features": [
+        "region_id",
+        "hour",
+        "dow",
+        "month",
+        "is_weekend",
+        "holiday",
+        "y_lag1h",
+        "y_prev24h",
+        "y_prev7d",
+        "hist_rate_how",
+        "hist_rate_region",
+        "log_hist",
+        "temp_c",
+        "rh",
+        "precipitation",
+        "precip_3h",
+        "snowfall",
+        "snow_3h",
+        "snow_depth",
+        "cloud_cover",
+        "wind_kmh",
+        "gust_kmh",
+        "is_day",
+        "fog",
+        "speed_prev_h",
+        "speed_typical",
+        "speed_ratio",
+        "speed_missing",
+        "buses_prev_h"
+      ],
+      "feature_importance": {
+        "hist_rate_how": 0.3787034167981303,
+        "y_prev7d": 0.05588083764384978,
+        "hour": 0.05391687574068699,
+        "temp_c": 0.05229863011992244,
+        "y_prev24h": 0.042161669768593965,
+        "y_lag1h": 0.041616407546175516,
+        "hist_rate_region": 0.03515509538537288,
+        "month": 0.03149524386081718,
+        "speed_ratio": 0.0307753725929313,
+        "rh": 0.028770253517507265,
+        "speed_prev_h": 0.025053124103301423,
+        "buses_prev_h": 0.022960421165059832,
+        "speed_typical": 0.02082325364786799,
+        "wind_kmh": 0.020646797332775343,
+        "gust_kmh": 0.01942779174781362,
+        "snow_depth": 0.01777669608095736,
+        "cloud_cover": 0.01707526339185317,
+        "precip_3h": 0.017065281487609225,
+        "precipitation": 0.01674919461154384,
+        "snowfall": 0.014964963060534672,
+        "holiday": 0.014493926653172375,
+        "region_id": 0.012353865456766285,
+        "dow": 0.011589668170755617,
+        "snow_3h": 0.008776701670704943,
+        "is_day": 0.006815295340009452,
+        "is_weekend": 0.002653953105287324,
+        "log_hist": 0.0,
+        "fog": 0.0,
+        "speed_missing": 0.0
+      }
+    },
+    "gbt_no_weather": {
+      "test": {
+        "n": 254040,
+        "mean_y": 0.4217249252086286,
+        "mean_pred": 0.43670488894452,
+        "mae": 0.4840442310902661,
+        "rmse": 0.6769247182345265,
+        "poisson_deviance": 0.8629476042677942,
+        "deviance_explained": 0.20598213623455364,
+        "auc_any_crash": 0.7421077132886011
+      },
+      "test_top3_regions_capture": {
+        "top10pct": {
+          "hit_rate": 0.18699771316563216,
+          "pai": 1.807644560601111
+        }
+      },
+      "fit_seconds": 141.7,
+      "features": [
+        "region_id",
+        "hour",
+        "dow",
+        "month",
+        "is_weekend",
+        "holiday",
+        "y_lag1h",
+        "y_prev24h",
+        "y_prev7d",
+        "hist_rate_how",
+        "hist_rate_region",
+        "log_hist",
+        "speed_prev_h",
+        "speed_typical",
+        "speed_ratio",
+        "speed_missing",
+        "buses_prev_h"
+      ],
+      "feature_importance": {
+        "hist_rate_how": 0.42592474627640803,
+        "y_prev7d": 0.07268668136489555,
+        "hour": 0.07003308314400519,
+        "month": 0.06537541566589923,
+        "y_prev24h": 0.05584345768821678,
+        "y_lag1h": 0.054275957233647164,
+        "speed_ratio": 0.05173763780884012,
+        "hist_rate_region": 0.04253081218480101,
+        "buses_prev_h": 0.036547537652187496,
+        "speed_prev_h": 0.03534054965904911,
+        "speed_typical": 0.027316045685671843,
+        "dow": 0.024691473817316494,
+        "region_id": 0.017858727379699152,
+        "holiday": 0.014858887502830894,
+        "is_weekend": 0.00428180970601853,
+        "speed_missing": 0.0006971772305134263,
+        "log_hist": 0.0
+      }
+    },
+    "gbt_no_congestion": {
+      "test": {
+        "n": 254040,
+        "mean_y": 0.4217249252086286,
+        "mean_pred": 0.428021526969602,
+        "mae": 0.48206002822734906,
+        "rmse": 0.67638360149317,
+        "poisson_deviance": 0.8630109561300832,
+        "deviance_explained": 0.2059238447344539,
+        "auc_any_crash": 0.7420289835145284
+      },
+      "test_top3_regions_capture": {
+        "top10pct": {
+          "hit_rate": 0.1867923647734167,
+          "pai": 1.8056595261430282
+        }
+      },
+      "fit_seconds": 142.5,
+      "features": [
+        "region_id",
+        "hour",
+        "dow",
+        "month",
+        "is_weekend",
+        "holiday",
+        "y_lag1h",
+        "y_prev24h",
+        "y_prev7d",
+        "hist_rate_how",
+        "hist_rate_region",
+        "log_hist",
+        "temp_c",
+        "rh",
+        "precipitation",
+        "precip_3h",
+        "snowfall",
+        "snow_3h",
+        "snow_depth",
+        "cloud_cover",
+        "wind_kmh",
+        "gust_kmh",
+        "is_day",
+        "fog"
+      ],
+      "feature_importance": {
+        "hist_rate_how": 0.40753219111750194,
+        "y_prev7d": 0.06636988293609274,
+        "hour": 0.061974243444405594,
+        "temp_c": 0.05534477458789518,
+        "hist_rate_region": 0.044439870433239916,
+        "y_lag1h": 0.03942116354674973,
+        "y_prev24h": 0.03885331694245218,
+        "month": 0.03593463196709641,
+        "rh": 0.02982059376875245,
+        "gust_kmh": 0.02595218019231975,
+        "snow_depth": 0.02220759011053825,
+        "wind_kmh": 0.021646808569985784,
+        "precip_3h": 0.021347101761510036,
+        "precipitation": 0.020419378732523776,
+        "cloud_cover": 0.020346492290711615,
+        "dow": 0.016850845729186246,
+        "region_id": 0.01677088634967428,
+        "snowfall": 0.016081683314666265,
+        "holiday": 0.015694517714684986,
+        "is_day": 0.009448546925674563,
+        "snow_3h": 0.007394869966943556,
+        "is_weekend": 0.006148429597394672,
+        "log_hist": 0.0,
+        "fog": 0.0
+      }
+    },
+    "gbt_no_weather_no_congestion": {
+      "test": {
+        "n": 254040,
+        "mean_y": 0.4217249252086286,
+        "mean_pred": 0.42457565467829445,
+        "mae": 0.48118882359030585,
+        "rmse": 0.6760488101136266,
+        "poisson_deviance": 0.8624321793757525,
+        "deviance_explained": 0.2064563904878669,
+        "auc_any_crash": 0.742057671493309
+      },
+      "test_top3_regions_capture": {
+        "top10pct": {
+          "hit_rate": 0.18765109441359032,
+          "pai": 1.8139605793313731
+        }
+      },
+      "fit_seconds": 133.8,
+      "features": [
+        "region_id",
+        "hour",
+        "dow",
+        "month",
+        "is_weekend",
+        "holiday",
+        "y_lag1h",
+        "y_prev24h",
+        "y_prev7d",
+        "hist_rate_how",
+        "hist_rate_region",
+        "log_hist"
+      ],
+      "feature_importance": {
+        "hist_rate_how": 0.4952111505647785,
+        "hour": 0.08713495166145405,
+        "y_prev7d": 0.08702006755577171,
+        "y_prev24h": 0.06592545952082453,
+        "month": 0.06353941185147605,
+        "hist_rate_region": 0.06179486595000695,
+        "y_lag1h": 0.05793331827028608,
+        "region_id": 0.026879950492225548,
+        "dow": 0.02654299354763193,
+        "holiday": 0.015394584433556076,
+        "is_weekend": 0.012623246151988496,
+        "log_hist": 0.0
+      }
+    }
+  },
+  "total_seconds": 1010.4
+}
