@@ -51,7 +51,7 @@ else:
     cols = ["hour", "dow", "month", "temp_c", "precipitation", "speed_limit", "lat", "lng"]
     d = spark.table("urban_mobility.crashes_clean").where("geo_valid = 1 AND label_injury IS NOT NULL AND year BETWEEN 2019 AND 2023")
     d = d.select(*[F.coalesce(F.col(c).cast("double"), F.lit(0.0)).alias(c) for c in cols], F.col("label_injury").cast("double").alias("label"))
-    d = d.limit(int(scale)).cache()
+    d = d.limit(int(scale)).repartition(2 * int(cores)).cache()   # limit() leaves 1 partition -> no parallelism
     rows = d.count()
     t0 = time.time()
     Pipeline(stages=[VectorAssembler(inputCols=cols, outputCol="features"),
