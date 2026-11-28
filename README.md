@@ -54,7 +54,24 @@ flowchart LR
 
 ## Results (test year 2025, never seen in training)
 
-RESULTS_TABLE
+**Hotspots (2019–2025).** Crash risk is strongly clustered (Moran's I = 0.55, p ≤ 0.005). 61 Getis-Ord Gi\* hot-spot cells — 9 % of the 1 km grid — hold **22 % of all crashes** and 22.5 % of KSI crashes; 59 of them are persistent over all seven years (Loop, River North, Near West Side, West Side arterials). Hadoop MapReduce and Spark give **identical per-cell counts (667/667 cells)**.
+
+**Weather (exposure-adjusted).** Standardised on clock hour, the crash rate per hour is **×1.15 in rain (95 % CI 1.14–1.16)** and ×1.11 in snow compared with dry hours.
+
+| Task (test year 2025) | Best model | Score | Baseline |
+|---|---|---|---|
+| A · P(injury) of a reported crash, pre-crash context only | GBT / LogReg | ROC-AUC **0.683** (95 % CI 0.679–0.687) | prior rate 0.500 |
+| A · P(injury), with collision type & cause from the report | GBT | ROC-AUC **0.829** (0.826–0.833), PR-AUC 0.570 | prior rate 0.500 / PR 0.165 |
+| A · P(killed or seriously injured) | Logistic regression | ROC-AUC **0.856**, PR-AUC 0.102 (base rate 1.4 %) | 0.500 |
+| B · crash tomorrow in a 1 km cell | GBT | ROC-AUC **0.774**, top-5 % cells catch **17.8 %** of crashes (PAI 3.57) | historical map 0.770 / 17.3 % |
+| C · crashes per region in the next hour | GBT | **20.6 %** Poisson deviance explained, AUC 0.743 | seasonal profile 19.8 % |
+| C · fusion ablation (GBT without weather / congestion / both) | – | 20.60 / 20.59 / 20.65 % | no measurable gain from fusion |
+
+**Speed layer (Kafka → Structured Streaming, real 2025-06-02…08 week replayed at 3,600×).** 2,469 crash reports and 26,511 bus-speed readings; median end-to-end latency **2.4 s** (p95 4.7 s); streamed P(injury) **identical to batch scoring for all 2,448 matched reports**; PRIORITY-flagged reports had a 48 % injury share vs 9 % for the rest; 12 Poisson anomaly alerts.
+
+The honest headline: *where* crashes happen is very predictable and stable, *how severe* is predictable once the collision type is known, and the fused weather/congestion signals explain risk city-wide but do not improve hour-by-hour regional forecasts beyond a seasonal profile. See [REPORT.md](REPORT.md) for every table, figure and caveat.
+
+![Hotspots](docs/figures/hotspot_maps.png)
 
 ## Project Structure
 
