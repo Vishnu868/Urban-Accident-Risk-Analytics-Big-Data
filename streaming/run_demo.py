@@ -42,9 +42,17 @@ def main():
     ap.add_argument("--source", choices=["kafka", "files"], default="kafka")
     ap.add_argument("--speedup", type=float, default=3600)
     ap.add_argument("--timeout", type=int, default=900)
+    ap.add_argument("--eval-only", action="store_true", help="evaluate the last run's outputs without replaying")
     args = ap.parse_args()
     out = os.path.join(DATA, "stream_out")
     inp = os.path.join(DATA, "stream_in")
+    produce_s = float("nan")
+    if not args.eval_only:
+        produce_s = replay(args, out, inp)
+    evaluate(args, out, produce_s)
+
+
+def replay(args, out, inp):
     shutil.rmtree(out, ignore_errors=True)
     shutil.rmtree(inp, ignore_errors=True)
     if args.source == "kafka":
@@ -67,10 +75,20 @@ def main():
             cons.wait(timeout=60)
     if cons.returncode != 0:
         raise RuntimeError(open(os.path.join(DATA, "stream_consumer.log")).read()[-4000:])
+    with open(os.path.join(out, "producer_seconds.txt"), "w") as f:
+        f.write(str(produce_s))
+    return produce_s
+
+
+def evaluate(args, out, produce_s):
+    if produce_s != produce_s and os.path.exists(os.path.join(out, "producer_seconds.txt")):
+        produce_s = float(open(os.path.join(out, "producer_seconds.txt")).read())
 
     spark = spark_session("UARA-stream-eval")
     tri = spark.read.parquet(os.path.join(out, "triage")).toPandas()
-    zones = pd.read_parquet(os.path.join(out, "zones"))
+    import glob
+    zones = pd.concat([pd.read_parquet(f) for f in sorted(glob.glob(os.path.join(out, "zones", "*.parquet")))],
+                      ignore_index=True)
     # batch-layer scores of the same crash records, for an exactness check
     from pyspark.ml import PipelineModel
     from pyspark.ml.functions import vector_to_array

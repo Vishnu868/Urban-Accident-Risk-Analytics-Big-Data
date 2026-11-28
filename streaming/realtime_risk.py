@@ -146,7 +146,8 @@ class ZoneScorer:
                         "scored_at": time.time()})
         os.makedirs(self.out, exist_ok=True)     # Arrow writer: no schema inference on all-NULL columns
         pd.DataFrame(out).astype({"expected_crashes": "float64", "anomaly_p": "float64",
-                                  "expected_next_hour": "float64", "live_speed": "float64"}).to_parquet(
+                                  "expected_next_hour": "float64", "live_speed": "float64",
+                                  "risk_level_next_hour": "string"}).to_parquet(
             os.path.join(self.out, f"batch_{batch_id:06d}.parquet"), index=False)
         alerts = [o for o in out if o["anomaly"] or o["risk_level_next_hour"] == "HIGH"]
         print(f"[zones] batch {batch_id}: {len(out)} region-windows, {len(alerts)} alerts", flush=True)
