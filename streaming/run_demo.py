@@ -56,10 +56,15 @@ def main():
                             stderr=subprocess.STDOUT, env=env)
     time.sleep(40 if args.source == "kafka" else 5)      # let the queries start (Kafka package resolution)
     t0 = time.time()
-    subprocess.run([sys.executable, os.path.join(HERE, "producer.py"), "--sink", args.source, "--out", inp,
-                    "--speedup", str(args.speedup)], check=True, env=env)
-    produce_s = time.time() - t0
-    cons.wait(timeout=args.timeout + 120)
+    try:
+        subprocess.run([sys.executable, os.path.join(HERE, "producer.py"), "--sink", args.source, "--out", inp,
+                        "--speedup", str(args.speedup)], check=True, env=env)
+        produce_s = time.time() - t0
+        cons.wait(timeout=args.timeout + 120)
+    finally:
+        if cons.poll() is None:          # never leave an orphaned consumer holding the Hive metastore
+            cons.terminate()
+            cons.wait(timeout=60)
     if cons.returncode != 0:
         raise RuntimeError(open(os.path.join(DATA, "stream_consumer.log")).read()[-4000:])
 

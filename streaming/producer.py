@@ -18,7 +18,7 @@ import time
 import pandas as pd
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
-from config import RAW, spark_session  # noqa: E402
+from config import LAKE, RAW, spark_session  # noqa: E402
 
 CRASH_FIELDS = ["crash_id", "lat", "lng", "speed_limit", "weather_condition", "lighting_condition",
                 "roadway_surface_cond", "traffic_control_device", "device_condition", "trafficway_type", "alignment",
@@ -27,8 +27,10 @@ CRASH_FIELDS = ["crash_id", "lat", "lng", "speed_limit", "weather_condition", "l
 
 
 def load_events(start, end, crash_year=None):
-    spark = spark_session("UARA-producer-load")
-    q = spark.table("urban_mobility.crashes_clean")
+    # read the silver Parquet directly: the embedded (Derby) Hive metastore admits one JVM at a time and the
+    # streaming consumer already holds it
+    spark = spark_session("UARA-producer-load", hive=False, cores="2", memory="2g")
+    q = spark.read.parquet(os.path.join(LAKE, "silver", "crashes_clean"))
     if crash_year:
         q = q.where(f"year = {crash_year}")
     else:
