@@ -12,7 +12,19 @@
         4.78
       ],
       "throughput_rows_per_s": 197343.41905289973
+    },
+    {
+      "work": "etl",
+      "cores": 2,
+      "scale": 1.0,
+      "rows": 877921,
+      "seconds": 3.850691795349121,
+      "seconds_all": [
+        4.0,
+        3.85
+      ],
+      "throughput_rows_per_s": 227990.46162571516
     }
   ],
-  "timestamp": "2026-11-28 14:49"
+  "timestamp": "2026-11-28 14:50"
 }
