@@ -24,7 +24,7 @@ import pandas as pd
 from pyspark.ml import PipelineModel
 from pyspark.ml.functions import vector_to_array
 from pyspark.sql import functions as F
-from pyspark.sql.types import DoubleType, IntegerType, StringType, StructField, StructType
+from pyspark.sql.types import DoubleType, StringType, StructField, StructType
 from scipy.stats import poisson
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
@@ -40,7 +40,7 @@ CRASH_SCHEMA = StructType([StructField("event_time", StringType()), StructField(
                             "prim_contributory_cause"]] +
                           [StructField(c, DoubleType()) for c in
                            ["hit_and_run", "num_units", "intersection_related", "work_zone"]])
-SPEED_SCHEMA = StructType([StructField("event_time", StringType()), StructField("region_id", IntegerType()),
+SPEED_SCHEMA = StructType([StructField("event_time", StringType()), StructField("region_id", DoubleType()),
                            StructField("speed", DoubleType()), StructField("bus_count", DoubleType())])
 SEVERITY_THRESHOLD_FILE = os.path.join(RESULTS, "severity_injury", "metrics.json")
 
@@ -60,8 +60,13 @@ def read_topic(spark, args, topic, schema):
 
 def enrich_crashes(spark, crashes):
     """Stream-static joins that reproduce the silver-layer fusion for live reports."""
-    regions = F.broadcast(spark.table("urban_mobility.congestion_regions")
-                          .select(F.col("region_id").cast("int").alias("region_id"), "west", "east", "south", "north"))
+    # region assignment: CASE chain ordered by region_id, so the lowest id wins where boxes overlap (3 pairs do)
+    # - the same rule as clean_fuse.py, and one output row per crash (a range join would duplicate them)
+    boxes = sorted(spark.table("urban_mobility.congestion_regions").collect(), key=lambda r: int(r.region_id))
+    region_expr = F.lit(None).cast("int")
+    for b in reversed(boxes):
+        inside = ((F.col("lng") >= b.west) & (F.col("lng") < b.east) & (F.col("lat") >= b.south) & (F.col("lat") < b.north))
+        region_expr = F.when(inside, F.lit(int(b.region_id))).otherwise(region_expr)
     weather = spark.table("urban_mobility.weather_hourly").select(
         "hour_ts", "temp_c", "rh", "precipitation", "precip_3h", "snowfall", "snow_depth", "wind_kmh", "is_day")
     cong = spark.table("urban_mobility.congestion_hourly").select(
@@ -71,8 +76,7 @@ def enrich_crashes(spark, crashes):
     c = (crashes.withColumn("hour_ts", F.date_trunc("hour", "event_ts"))
          .withColumn("hour", F.hour("event_ts")).withColumn("dow", F.dayofweek("event_ts"))
          .withColumn("month", F.month("event_ts")).withColumn("is_weekend", F.col("dow").isin(1, 7).cast("int")))
-    c = c.join(regions, (c.lng >= regions.west) & (c.lng < regions.east) & (c.lat >= regions.south) &
-               (c.lat < regions.north), "left").drop("west", "east", "south", "north")
+    c = c.withColumn("region_id", region_expr)
     c = (c.join(F.broadcast(weather), "hour_ts", "left").join(cong, ["region_id", "hour_ts"], "left")
          .join(F.broadcast(typ), ["region_id", "dow", "hour"], "left")
          .withColumn("speed_ratio", F.col("speed_prev_h") / F.col("speed_typical"))
@@ -181,7 +185,8 @@ def main():
           .trigger(processingTime=args.trigger).queryName("triage").start())
     queries = [q1]
     if not args.no_zones:
-        speeds = read_topic(spark, args, "traffic_speed", SPEED_SCHEMA)
+        # region_id may arrive as 1.0 (JSON number) -> read as double, cast to int
+        speeds = read_topic(spark, args, "traffic_speed", SPEED_SCHEMA).withColumn("region_id", F.col("region_id").cast("int"))
         ev = (crashes.select("event_ts", "region_id", F.lit(1).alias("is_crash"), F.lit(None).cast("double")
                              .alias("speed"))
               .unionByName(speeds.select("event_ts", "region_id", F.lit(0).alias("is_crash"), "speed")))
